@@ -288,7 +288,8 @@ export async function runInit() {
 		.replace(/\\NamespacePlaceholder\\/g, `\\${namespace}\\`)
 		.replace(/\[base-version-placeholder\]/g, `${requiredBaseVersion}`)
 		.replace(/\[wp-version-placeholder\]/g, `${requiredWpVersion}`)
-		.replace(/\[php-version-placeholder\]/g, `${requiredPhpVersion}`);
+		.replace(/\[php-version-placeholder\]/g, `${requiredPhpVersion}`)
+		.replace(/\[plugin-slug-placeholder\]/g, `${pluginSlug}`);
 
 	fs.writeFileSync(path.join(root, pluginRootFile), pluginRootContent);
 	console.log(`✓ Created ${pluginRootFile}`);

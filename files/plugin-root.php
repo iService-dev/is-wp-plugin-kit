@@ -9,7 +9,7 @@
  * Author URI: https://iservice.at
  * Text Domain: [text-domain-placeholder]
  * Domain Path: /languages
- * Update URI: false
+ * Update URI: https://updates.iservice.at/[plugin-slug-placeholder]
  */
 
 if (!defined('ABSPATH'))

@@ -233,6 +233,14 @@ base plugin.
   `Asset_Manager_Service::localize()`. Don't hard-code user-facing text in
   TypeScript. Exception: Divi 5 Builder strings go into the module's
   `l10n.ts` (see `divi5/README.md`).
+- **Times are always shown in 24-hour format** (`H:i`), unless a request
+  explicitly asks for something else.
+- **The date format follows the language**, not the site's `date_format`
+  setting. Make the format a translatable string, e.g.
+  `_x('F j, Y', 'date format', $td)`, translated as `j. F Y` in `de_DE.po`
+  (24. November 2026). Format with `wp_date()`. REST requests from admin
+  scripts add `_locale=user` and `Accept: application/json`, so dates and
+  messages use the user's language.
 
 ### Working with WPML and the IS WPML plugin
 

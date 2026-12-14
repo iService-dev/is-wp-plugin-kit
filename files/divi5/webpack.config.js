@@ -9,6 +9,10 @@ const CopyWebpackPlugin = require('copy-webpack-plugin');
 // are entries; everything else reaches them through import / @use. The watcher
 // (npm run dev) picks up a new module folder only after a restart.
 const componentsDir = path.resolve(__dirname, 'src/components');
+// modules-json/ is rebuilt from src/components/ on every build, so a renamed or deleted
+// module never leaves an old copy behind that PHP would still register.
+const modulesJsonDir = path.resolve(__dirname, 'modules-json');
+fs.rmSync(modulesJsonDir, { recursive: true, force: true });
 const frontendEntries = Object.fromEntries(
   fs
     .readdirSync(componentsDir, { withFileTypes: true })
@@ -143,12 +147,12 @@ module.exports = {
         {
           from: '**/module.json',
           context: 'src/components',
-          to: path.resolve(__dirname, 'modules-json'),
+          to: modulesJsonDir,
         },
         {
           from: '**/module-default-render-attributes.json',
           context: 'src/components',
-          to: path.resolve(__dirname, 'modules-json'),
+          to: modulesJsonDir,
         },
       ],
     }),
